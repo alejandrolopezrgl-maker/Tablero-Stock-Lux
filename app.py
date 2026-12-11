@@ -26,6 +26,7 @@ tabs = st.tabs([
 
 # ==========================================
 # DATOS MAESTROS NOVIEMBRE Y OCTUBRE 2026
+# (Ambos meses consolidados a Costo de Reposición oficial SIAC)
 # ==========================================
 stock_tot_nov = 3239.87
 items_tot_nov = 9054
@@ -33,11 +34,11 @@ vivo_nov = 1940.81
 dur_obs_nov = 314.48
 muerto_nov = 984.57
 
-stock_tot_oct = 2955.33
-items_tot_oct = 8324
-vivo_oct = 1802.46
-dur_obs_oct = 305.26
-muerto_oct = 847.61
+stock_tot_oct = 3144.70
+items_tot_oct = 8945
+vivo_oct = 1878.38
+dur_obs_oct = 307.98
+muerto_oct = 958.33
 
 df_sucursales = pd.DataFrame([
     {
@@ -129,19 +130,19 @@ df_comp_sucursales = pd.DataFrame([
     },
     {
         "Sucursal": "Lux Tartagal",
-        "Stock_Oct": 119.00,
+        "Stock_Oct": 308.37,
         "Stock_Nov": 347.82,
-        "Diff_Stock": 228.82,
-        "Vivo_Oct": 72.49,
+        "Diff_Stock": 39.45,
+        "Vivo_Oct": 148.42,
         "Vivo_Nov": 178.38,
-        "Diff_Vivo": 105.89,
-        "Muerto_Oct": 34.30,
+        "Diff_Vivo": 29.96,
+        "Muerto_Oct": 145.02,
         "Muerto_Nov": 149.44,
-        "Diff_Muerto": 115.14,
-        "Items_Oct": 621,
+        "Diff_Muerto": 4.42,
+        "Items_Oct": 1242,
         "Items_Nov": 1238,
-        "Diff_Items": 617,
-        "Diagnostico": "Relevamiento completo VDOM ($347,8 M | 1.238 ítems); 43,0% Muerto a redistribuir."
+        "Diff_Items": -4,
+        "Diagnostico": "Mejora de mezcla VDOM: Stock Vivo sube de 48,1% a 51,3% (+$30,0 M) y baja peso del Muerto (de 47,0% a 43,0%)."
     },
     {
         "Sucursal": "Lux Las Lajitas",
@@ -186,7 +187,7 @@ with tabs[0]:
     col4.metric(
         "Stock Muerto (Inmovilizado)",
         f"${muerto_nov:,.2f} M",
-        f"↑ {(muerto_nov/stock_tot_nov)*100:.1f}%",
+        f"↓ {(muerto_nov/stock_tot_nov)*100:.1f}%",
         delta_color="inverse"
     )
 
@@ -260,7 +261,7 @@ with tabs[0]:
 with tabs[1]:
     st.subheader("🔄 Comparativo de Gestión: Noviembre vs. Octubre 2026")
     st.caption(
-        "Evolución intermensual del capital inmovilizado y rotación VDOM consolidada y por sucursal."
+        "Evolución intermensual homogénea (4 sucursales valuadas a Costo de Reposición oficial SIAC)."
     )
 
     diff_total = stock_tot_nov - stock_tot_oct
@@ -278,19 +279,19 @@ with tabs[1]:
     cm2.metric(
         "Stock Vivo (Saludable)",
         f"${vivo_nov:,.2f} M",
-        f"{diff_vivo:+,.2f} M (-1,1 p.p.)",
+        f"{diff_vivo:+,.2f} M (+0,2 p.p.)",
         delta_color="normal"
     )
     cm3.metric(
         "Stock Durmiente / Obsoleto",
         f"${dur_obs_nov:,.2f} M",
-        f"{diff_dur_obs:+,.2f} M (-0,6 p.p.)",
+        f"{diff_dur_obs:+,.2f} M (-0,1 p.p.)",
         delta_color="normal"
     )
     cm4.metric(
         "Stock Muerto (Inmovilizado)",
         f"${muerto_nov:,.2f} M",
-        f"{diff_muerto:+,.2f} M (+1,7 p.p.)",
+        f"{diff_muerto:+,.2f} M (-0,1 p.p.)",
         delta_color="inverse"
     )
 
@@ -623,17 +624,16 @@ with tabs[4]:
 with tabs[5]:
     st.subheader("🔵 Lux Tartagal - Análisis Operativo Noviembre 2026")
     st.info(
-        "ℹ️ **Nota Aclaratoria sobre Valuación VDOM (Oct vs. Nov):** El incremento visual en el Stock Muerto "
-        "($34,30 M en octubre a $149,44 M en noviembre) **no responde a nuevas compras ni deterioro operativo**, "
-        "sino a la unificación de criterio contable: en octubre estaba cargado a **Costo de Última Compra** "
-        "(que en noviembre bajó realmente a **$33,16 M**, una reducción de -$1,14 M), mientras que en noviembre "
-        "se valúa a **Costo de Reposición** vigente en SIAC (4,51x su costo histórico, concentrado en 697 ítems "
-        "antiguos bajo Descuento A)."
+        "ℹ️ **Evolución VDOM Real (Octubre vs. Noviembre):** Con ambos cierres oficiales homologados a "
+        "**Costo de Reposición**, Lux Tartagal mejoró su salud de inventario: el **Stock Vivo** subió de "
+        "$148,42 M (48,1%) a **$178,38 M (51,3%)**, mientras que el **Stock Muerto** redujo su peso relativo "
+        "del 47,0% al **43,0%** ($145,02 M en Oct vs. $149,44 M en Nov, variación de +3,0% explicada por "
+        "actualización de lista de precios, con baja neta de 4 ítems totales: 1.242 a 1.238)."
     )
     ct1, ct2, ct3, ct4 = st.columns(4)
-    ct1.metric("Stock Reposición", "$347,82 M", "1.238 ítems")
-    ct2.metric("Stock Vivo", "$178,38 M", "51,3% del total")
-    ct3.metric("Stock Muerto", "$149,44 M", "43,0% del total")
+    ct1.metric("Stock Reposición", "$347,82 M", "+$39,45 M vs Oct (1.238 ítems)")
+    ct2.metric("Stock Vivo", "$178,38 M", "51,3% del total (+3,2 p.p.)")
+    ct3.metric("Stock Muerto", "$149,44 M", "43,0% del total (-4,0 p.p.)")
     ct4.metric("Facturación Taller Total", "$110,92 M", "Margen Rep. Taller: 49,2%")
 
     st.markdown("---")
