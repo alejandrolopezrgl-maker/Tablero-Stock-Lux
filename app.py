@@ -622,6 +622,14 @@ with tabs[4]:
 # ==========================================
 with tabs[5]:
     st.subheader("🔵 Lux Tartagal - Análisis Operativo Noviembre 2026")
+    st.info(
+        "ℹ️ **Nota Aclaratoria sobre Valuación VDOM (Oct vs. Nov):** El incremento visual en el Stock Muerto "
+        "($34,30 M en octubre a $149,44 M en noviembre) **no responde a nuevas compras ni deterioro operativo**, "
+        "sino a la unificación de criterio contable: en octubre estaba cargado a **Costo de Última Compra** "
+        "(que en noviembre bajó realmente a **$33,16 M**, una reducción de -$1,14 M), mientras que en noviembre "
+        "se valúa a **Costo de Reposición** vigente en SIAC (4,51x su costo histórico, concentrado en 697 ítems "
+        "antiguos bajo Descuento A)."
+    )
     ct1, ct2, ct3, ct4 = st.columns(4)
     ct1.metric("Stock Reposición", "$347,82 M", "1.238 ítems")
     ct2.metric("Stock Vivo", "$178,38 M", "51,3% del total")
